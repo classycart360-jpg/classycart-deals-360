@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassyCart Men's Fashion Hub</title>
+  <meta name="description" content="ClassyCart Men's Fashion Hub curates sharp, affordable men's fashion finds from Amazon.">
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #66615b;
+      --line: #ded8cf;
+      --paper: #f7f4ef;
+      --panel: #ffffff;
+      --accent: #a4492d;
+      --accent-dark: #81351f;
+      --olive: #52614b;
+      --shadow: 0 18px 44px rgba(23, 23, 23, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(222, 216, 207, .78);
+      background: rgba(247, 244, 239, .92);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 8px;
+      font-family: Georgia, serif;
+      font-size: 20px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #3f3b37;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--accent-dark);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .button.secondary:hover {
+      background: #fff;
+      border-color: #cfc5b8;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(90deg, rgba(18, 18, 18, .86) 0%, rgba(18, 18, 18, .56) 44%, rgba(18, 18, 18, .18) 100%),
+        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=82") center 35% / cover;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0 74px;
+      color: #fff;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #f1dfcf;
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: #f1dfcf;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 88px);
+      line-height: .94;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 610px;
+      margin: 22px 0 30px;
+      color: rgba(255, 255, 255, .86);
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #38342f;
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 10px 28px rgba(23, 23, 23, .06);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #e8e0d4;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .product:hover img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(23, 23, 23, .82);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .product-body {
+      padding: 16px;
+    }
+
+    .product-title {
+      min-height: 52px;
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.28;
+      font-weight: 850;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .rating {
+      color: var(--olive);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .product .button {
+      width: 100%;
+    }
+
+    .strip {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .strip .section {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 42px;
+      align-items: center;
+      padding: 64px 0;
+    }
+
+    .strip p {
+      color: rgba(255, 255, 255, .76);
+      margin: 14px 0 0;
+      max-width: 560px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      min-height: 110px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .feature span {
+      color: rgba(255, 255, 255, .72);
+      font-size: 14px;
+    }
+
+    .newsletter {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .newsletter input {
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .empty {
+      display: none;
+      padding: 34px;
+      border: 1px dashed #cbbfaf;
+      border-radius: 8px;
+      color: var(--muted);
+      background: #fff;
+      text-align: center;
+      font-weight: 750;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 680px;
+        background-position: 62% center;
+      }
+
+      .section-head,
+      .strip .section,
+      .footer-inner {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+      }
+
+      .controls,
+      .newsletter {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .features {
+        margin-top: 26px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand small {
+        display: none;
+      }
+
+      .hero-inner {
+        padding-bottom: 48px;
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      .grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .filter {
+        flex: 1 1 auto;
+      }
+
+      .footer-inner {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="ClassyCart Men's Fashion Hub home">
+        <span class="brand-mark">C</span>
+        <span>ClassyCart <small>Men's Fashion Hub</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#featured">Featured</a>
+        <a href="#why">Why ClassyCart</a>
+        <a href="#deals">Deal Alerts</a>
+      </div>
+      <a class="nav-cta" href="#featured">Shop Finds</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="ClassyCart Men's Fashion Hub">
+      <div class="hero-inner">
+        <span class="eyebrow">Amazon fashion picks for men</span>
+        <h1>ClassyCart Men's Fashion Hub</h1>
+        <p>Sharp shirts, smart shoes, watches, wallets, grooming essentials, and everyday style upgrades curated for confident men.</p>
+        <div class="hero-actions">
+          <a class="button" href="#featured">Browse Products</a>
+          <a class="button secondary" href="#deals">Get Deal Alerts</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color: var(--accent);">Curated collection</span>
+          <h2>Featured Amazon Finds</h2>
+        </div>
+        <p>Replace the sample product details in the script with your image URLs, prices, Amazon affiliate links, and product names.</p>
+      </div>
+
+      <div class="controls" aria-label="Product controls">
+        <input class="search" id="search" type="search" placeholder="Search shirts, watches, shoes..." aria-label="Search products">
+        <div class="filters" role="list" aria-label="Filter products by category">
+          <button class="filter active" data-category="All" type="button">All</button>
+          <button class="filter" data-category="T-Shirts" type="button">T-Shirts</button>
+          <button class="filter" data-category="Shirts" type="button">Shirts</button>
+          <button class="filter" data-category="Bottoms" type="button">Bottoms</button>
+          <button class="filter" data-category="Shoes" type="button">Shoes</button>
+          <button class="filter" data-category="Grooming" type="button">Grooming</button>
+          <button class="filter" data-category="Accessories" type="button">Accessories</button>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty" id="emptyState">No products found. Try another search or category.</div>
+    </section>
+
+    <section class="strip" id="why">
+      <div class="section">
+        <div>
+          <span class="eyebrow">Built for trust</span>
+          <h2>Simple picks. Strong style. Easy buying.</h2>
+          <p>ClassyCart keeps the focus on useful men's fashion products and sends shoppers directly to Amazon through your affiliate links.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <strong>Clean Shopping</strong>
+            <span>Fast product search, category filters, and direct buy buttons.</span>
+          </div>
+          <div class="feature">
+            <strong>Mobile Ready</strong>
+            <span>Responsive layout designed for phones, tablets, and desktops.</span>
+          </div>
+          <div class="feature">
+            <strong>Affiliate Friendly</strong>
+            <span>Clear disclosure footer and buttons ready for Amazon affiliate URLs.</span>
+          </div>
+          <div class="feature">
+            <strong>Premium Feel</strong>
+            <span>A polished men's fashion look without heavy setup or plugins.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deals">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color: var(--accent);">Grow your list</span>
+          <h2>Deal Alerts</h2>
+        </div>
+        <p>Connect this form to your email tool later. For launch, it gives visitors a clear place to join updates.</p>
+      </div>
+      <form class="newsletter" onsubmit="event.preventDefault(); alert('Thanks for joining ClassyCart deal alerts!');">
+        <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" required>
+        <button class="button" type="submit">Join Alerts</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> ClassyCart Men's Fashion Hub. All rights reserved.</span>
+      <span>As an Amazon Associate, ClassyCart may earn from qualifying purchases.</span>
+    </div>
+  </footer>
+
+  <script>
+    const productRows = [
+      ["T-Shirts","Scott International Regular Fit T-Shirt - Round Neck Tee",249,"https://m.media-amazon.com/images/I/61bdBEOCAeL._SX679_.jpg","https://amzn.to/3PdHrep"],
+      ["T-Shirts","Scott International Regular Fit T-Shirt - Stylish Men's Tee",249,"https://m.media-amazon.com/images/I/61I7bGvjjqL._SX679_.jpg","https://amzn.to/4tdRAWr"],
+      ["T-Shirts","Scott International Regular Fit T-Shirt - Round Neck Tee",249,"https://m.media-amazon.com/images/I/61bNSYzTEHL._SX679_.jpg","https://amzn.to/48zjq87"],
+      ["T-Shirts","Scott International Regular Fit T-Shirt - Casual Tee",249,"https://m.media-amazon.com/images/I/51omQTMEZQL._SX679_.jpg","https://amzn.to/4w79j4u"],
+      ["T-Shirts","Scott International Regular Fit T-Shirt - Men's Casual Tee",249,"https://m.media-amazon.com/images/I/61RyBc2Ve6L._SX679_.jpg","https://amzn.to/3QKPtvS"],
+      ["T-Shirts","Scott International Regular Fit T-Shirt - Round Neck Tee",249,"https://m.media-amazon.com/images/I/61I7bGvjjqL._SX679_.jpg","https://amzn.to/4cWR3Sx"],
+      ["T-Shirts","Hangout Hub Plain Dry Fit Polyester T-Shirt",125,"https://m.media-amazon.com/images/I/517eH8njpGL._SX679_.jpg","https://amzn.to/3OZfAyk"],
+      ["T-Shirts","Hangout Hub Plain Dry Fit Round Neck T-Shirt",125,"https://m.media-amazon.com/images/I/51Q-XSgtKZL._SX679_.jpg","https://amzn.to/4ukpMAv"],
+      ["T-Shirts","Hangout Hub Plain Solid Dry Fit T-Shirt",125,"https://m.media-amazon.com/images/I/51iFRsijuYL._SX679_.jpg","https://amzn.to/498ze1K"],
+      ["T-Shirts","Hangout Hub Plain Regular Fit Dry Fit T-Shirt",125,"https://m.media-amazon.com/images/I/51JZhZZ0LxL._SX679_.jpg","https://amzn.to/4uv7Wep"],
+      ["T-Shirts","CHKOKKO Oversized Solid Round Neck T-Shirt",348,"https://m.media-amazon.com/images/I/41ej2D9ruAL.jpg","https://amzn.to/4tatrQm"],
+      ["T-Shirts","boffi 100% Cotton Oversized Dye Washed T-Shirt",318,"https://m.media-amazon.com/images/I/41h1CpignKL.jpg","https://amzn.to/3RhTFTN"],
+      ["T-Shirts","LEOTUDE Half Sleeve Oversized Cottonblend T-Shirt",298,"https://m.media-amazon.com/images/I/51svhmVP85L._SY879_.jpg","https://amzn.to/4uqfjDO"],
+      ["T-Shirts","LEOTUDE Brown Printed Drop Shoulder Oversized T-Shirt",293,"https://m.media-amazon.com/images/I/61kYmRqjzaL._SY879_.jpg","https://amzn.to/48EUoo6"],
+      ["T-Shirts","LEOTUDE Purple Graphic Oversized Drop Shoulder T-Shirt",298,"https://m.media-amazon.com/images/I/61TX7OxZ0xL._SY879_.jpg","https://amzn.to/49bf33f"],
+      ["T-Shirts","CHKOKKO Oversized Solid Loose Fit T-Shirt",348,"https://m.media-amazon.com/images/I/51fvJiSI3hL._SY879_.jpg","https://amzn.to/4utzYac"],
+      ["T-Shirts","London Hills Cotton Oversized Boho Printed T-Shirt",279,"https://m.media-amazon.com/images/I/71Qt+WbAkAL._SX679_.jpg","https://amzn.to/4uqfCys"],
+      ["T-Shirts","AUSK Loose Fit Oversized Printed Cotton T-Shirt",279,"https://m.media-amazon.com/images/I/611gB70PMJL._SX679_.jpg","https://amzn.to/3QJc5wF"],
+      ["T-Shirts","SMOWKLY Regular Fit Solid Graphic T-Shirt",399,"https://m.media-amazon.com/images/I/61UidI4LLWL._SX679_.jpg","https://amzn.to/3RfPI1U"],
+      ["T-Shirts","Men's Oversized Graphic Printed T-Shirt",289,"https://m.media-amazon.com/images/I/81vuEqye33L._SX679_.jpg","https://amzn.to/42KuLic"],
+      ["T-Shirts","LEOTUDE Black Printed Oversized T-Shirt",298,"https://m.media-amazon.com/images/I/51ArLLKmljL._SY879_.jpg","https://amzn.to/4n5sBmP"],
+      ["T-Shirts","LEOTUDE Cottonblend Oversized Round Neck T-Shirt",298,"https://m.media-amazon.com/images/I/61lSkrx-vtL._SY879_.jpg","https://amzn.to/3QXiCnp"],
+      ["T-Shirts","Max Men's Cotton Regular Fit Graphic T-Shirt",249,"https://m.media-amazon.com/images/I/51smNXRHSDL._SY879_.jpg","https://amzn.to/42vLIwZ"],
+      ["T-Shirts","Veirdo Cotton Oversized Graphic T-Shirt",399,"https://m.media-amazon.com/images/I/61MPGbBpC3L._SY879_.jpg","https://amzn.to/4cWh2JS"],
+      ["T-Shirts","Veirdo Oversized Baggy Fit Graphic T-Shirt",399,"https://m.media-amazon.com/images/I/6190pRzm6KL._SY879_.jpg","https://amzn.to/3PescBU"],
+      ["T-Shirts","LEOTUDE Wild Tiger Graphic Oversized T-Shirt",299,"https://m.media-amazon.com/images/I/61gBi2odbEL._SY879_.jpg","https://amzn.to/3Pi5kS0"],
+      ["T-Shirts","Cotton Blend Loose Fit Graphic T-Shirt",299,"https://m.media-amazon.com/images/I/61+f+bGN5CL._SY879_.jpg","https://amzn.to/4n7FgWm"],
+      ["T-Shirts","Veirdo Front and Back Graphic Oversized T-Shirt",399,"https://m.media-amazon.com/images/I/61tFs6EYGsL._SY879_.jpg","https://amzn.to/42vLSEB"],
+      ["Shirts","Leriya Fashion Half Sleeve Button Down Textured Shirt",499,"https://m.media-amazon.com/images/I/717W0WmIokL._SY879_.jpg","https://amzn.to/4u6L7xX"],
+      ["Shirts","U TURN Khaki and White Checked Casual Shirt",398,"https://m.media-amazon.com/images/I/71KjE7FpROL._SY879_.jpg","https://amzn.to/4tNxovw"],
+      ["Shirts","U TURN Printed Striped Formal Shirt",398,"https://m.media-amazon.com/images/I/61SB14qT0EL._SY879_.jpg","https://amzn.to/4w6fcib"],
+      ["Shirts","Leriya Fashion Printed Rayon Relaxed Fit Shirt",374,"https://m.media-amazon.com/images/I/71TuGgs8gKL._SY879_.jpg","https://amzn.to/4eTj6F6"],
+      ["Shirts","TAGDO Regular Fit Casual Formal Shirt",389,"https://m.media-amazon.com/images/I/712geJMzzoL._SY879_.jpg","https://amzn.to/4t5dURT"],
+      ["Shirts","Majestic Man Pure Cotton Striped Half Sleeve Shirt",399,"https://m.media-amazon.com/images/I/61pK2-ecW0L._SY879_.jpg","https://amzn.to/4tgACa3"],
+      ["Shirts","Pinkmint Solid Soft Cotton Blend Shirt",399,"https://m.media-amazon.com/images/I/31NfkV9hKXL.jpg","https://amzn.to/3PfXc4w"],
+      ["Shirts","Pinkmint Plain Full Sleeve Regular Fit Shirt",399,"https://m.media-amazon.com/images/I/611T65UTJ5L._SY879_.jpg","https://amzn.to/3QKG0Vg"],
+      ["Shirts","Pinkmint White Cotton Blend Button Down Shirt",399,"https://m.media-amazon.com/images/I/61WswLTIRqL._SY879_.jpg","https://amzn.to/4cLKu6B"],
+      ["Shirts","Men's Ivory White Solid Casual Formal Shirt",398,"https://m.media-amazon.com/images/I/51Lq06gpdkL._SY879_.jpg","https://amzn.to/4ekTvVm"],
+      ["Bottoms","TAGAS Relaxed Fit Denim Baggy Jeans",799,"https://m.media-amazon.com/images/I/51o2UqlbCoL._SY879_.jpg","https://amzn.to/4n7Nbmy"],
+      ["Bottoms","KOTTY Regular Fit Stretchable Jeans",399,"https://m.media-amazon.com/images/I/61dFcpPdJkL._SY879_.jpg","https://amzn.to/4cS8cN6"],
+      ["Bottoms","KOTTY Regular Fit Mid Rise Jeans",385,"https://m.media-amazon.com/images/I/61Lj1VceDvL._SY879_.jpg","https://amzn.to/4cOeezQ"],
+      ["Bottoms","KOTTY Straight Fit Denim Jeans",377,"https://m.media-amazon.com/images/I/61CRuoHPqVL._SY879_.jpg","https://amzn.to/3PleahT"],
+      ["Bottoms","KOTTY Relaxed Fit Straight Leg Jeans",396,"https://m.media-amazon.com/images/I/61adpdIMuBL._SX679_.jpg","https://amzn.to/3QLLRcS"],
+      ["Bottoms","KOTTY Straight Fit Premium Stretch Jeans",399,"https://m.media-amazon.com/images/I/51hgqkPd6-L._SY879_.jpg","https://amzn.to/4cNi4ZR"],
+      ["Bottoms","KOTTY Relaxed Fit Straight Leg Denim Jeans",396,"https://m.media-amazon.com/images/I/515FQ0z3YUL._SY879_.jpg","https://amzn.to/4tcf6Dc"],
+      ["Bottoms","Light Blue Slim Fit Denim Jeans",399,"https://m.media-amazon.com/images/I/61adpdIMuBL._SX679_.jpg","https://amzn.to/4uocBP9"],
+      ["Bottoms","Linaria Slim Fit Stretchable White Jeans",379,"https://m.media-amazon.com/images/I/51LPd7O8PXL._SY879_.jpg","https://amzn.to/3R0jtDQ"],
+      ["Bottoms","THIRD QUADRANT Khaki Baggy Jeans",899,"https://m.media-amazon.com/images/I/61DYqttGq5L._SY879_.jpg","https://amzn.to/49dvEU7"],
+      ["Bottoms","Lymio Stretchable Drawstring Trouser Track Pant",549,"https://m.media-amazon.com/images/I/61tBAsIkr+L._SY879_.jpg","https://amzn.to/4uodhnB"],
+      ["Bottoms","Leriya Fashion Low Rise Cargo Trouser",699,"https://m.media-amazon.com/images/I/51E-4XQwbGL._SY879_.jpg","https://amzn.to/4w1kP1b"],
+      ["Bottoms","GRECIILOOKS Loose Fit Lycra Track Pants",499,"https://m.media-amazon.com/images/I/61jPP5eo-zL._SY879_.jpg","https://amzn.to/4n3FNbE"],
+      ["Bottoms","Mehrang Stretchable Formal Pant Trouser",299,"https://m.media-amazon.com/images/I/51KOn2-WrwL._SX679_.jpg","https://amzn.to/3OT6Utx"],
+      ["Bottoms","Mehrang Slim Fit Polycotton Trouser",299,"https://m.media-amazon.com/images/I/5152ghnzPJL._SX679_.jpg","https://amzn.to/4cZyvB9"],
+      ["Bottoms","Mehrang Stretchable Office Trouser",299,"https://m.media-amazon.com/images/I/51KYvMSM-DL._SX679_.jpg","https://amzn.to/4eqcFsX"],
+      ["Bottoms","TAGDO Trendy Cotton Cargo Pants",649,"https://m.media-amazon.com/images/I/41asgPONDAL._SY879_.jpg","https://amzn.to/4uq5o18"],
+      ["Bottoms","Leriya Fashion Mid Rise Cargo Joggers",599,"https://m.media-amazon.com/images/I/6146nQbbdrL._SY879_.jpg","https://amzn.to/48FqujD"],
+      ["Bottoms","Mack Jonney Regular Loose Fit Track Pant",375,"https://m.media-amazon.com/images/I/41r3Yu+ZnOL.jpg","https://amzn.to/4w6hsGb"],
+      ["Bottoms","VIMAL JONNEY Loose Fit Track Pant",398,"https://m.media-amazon.com/images/I/41OASQfBxEL.jpg","https://amzn.to/49nxAta"],
+      ["Bottoms","KOTTY Wide Leg Korean Style Trousers",699,"https://m.media-amazon.com/images/I/51lsXQvmWFL._SY879_.jpg","https://amzn.to/4n6bEIR"],
+      ["Bottoms","FTX Men Pants",485,"https://m.media-amazon.com/images/I/61DWilcxm4L._SY879_.jpg","https://amzn.to/4cOggjs"],
+      ["Bottoms","KOTTY Relaxed Fit Wide Leg Trousers",613,"https://m.media-amazon.com/images/I/51e2PQXhiyL._SX679_.jpg","https://amzn.to/4tgH6W5"],
+      ["Bottoms","INDICLUB Track Pants with Side Stripe",599,"https://m.media-amazon.com/images/I/51ZLpeMD8wL._SY879_.jpg","https://amzn.to/4ta7WPC"],
+      ["Bottoms","KOTTY Casual Korean Style Trousers",699,"https://m.media-amazon.com/images/I/511AbiIFdCL._SX679_.jpg","https://amzn.to/4utDBwP"],
+      ["Bottoms","KOTTY Wide Leg Relaxed Tailored Trousers",670,"https://m.media-amazon.com/images/I/51z3iy37weL._SX679_.jpg","https://amzn.to/4uvDbGh"],
+      ["Bottoms","Mack Jonney Sports Loose Fit Track Pant",375,"https://m.media-amazon.com/images/I/41r3Yu+ZnOL.jpg","https://amzn.to/3Ri7guj"],
+      ["Bottoms","GRECIILOOKS Korean Style Lycra Track Pants",529,"https://m.media-amazon.com/images/I/517Hr0QQJdL._SY879_.jpg","https://amzn.to/4cYZtJc"],
+      ["Bottoms","VIMAL JONNEY Stylish Loose Fit Track Pant",396,"https://m.media-amazon.com/images/I/41SayEvv06L.jpg","https://amzn.to/4dlNzKM"],
+      ["Bottoms","SAVAYO Wide Leg Flared Korean Track Pants",449,"https://m.media-amazon.com/images/I/51A0PIGUGBL._SY879_.jpg","https://amzn.to/3OUJlk4"],
+      ["Bottoms","Lymio Denim Jeans for Men",749,"https://m.media-amazon.com/images/I/81WzIbilc9L._SY879_.jpg","https://amzn.to/4cNsNn7"],
+      ["Bottoms","ENDEAVOUR WEAR Baggy Oversized Track Pants",599,"https://m.media-amazon.com/images/I/61bbX4OAzTL._SY879_.jpg","https://amzn.to/4tVyqG8"],
+      ["Bottoms","Rockwell Baggy Cotton Terry Sweatpants",499,"https://m.media-amazon.com/images/I/51FMuUhvPcL._SY879_.jpg","https://amzn.to/4d6sXom"],
+      ["Bottoms","SMOWKLY Cotton Cargo Pants with 6 Pockets",699,"https://m.media-amazon.com/images/I/51ceJq5eu8L._SX679_.jpg","https://amzn.to/49vStT3"],
+      ["Bottoms","Men's Baggy Cotton Track Pants",369,"https://m.media-amazon.com/images/I/515kjdqhkQL._SY879_.jpg","https://amzn.to/4ncCq25"],
+      ["Bottoms","Lymio Loose Fit Stylish Track Pant",449,"https://m.media-amazon.com/images/I/51V+TdBgX-L._SX679_.jpg","https://amzn.to/4wiySzQ"],
+      ["Bottoms","dockstreet Straight Wide Fit Jogger",341,"https://m.media-amazon.com/images/I/41RCJ2w1rLL._SY879_.jpg","https://amzn.to/4ncCEWZ"],
+      ["Bottoms","Samfor Baggy Corduroy Pants",549,"https://m.media-amazon.com/images/I/51tUxTtqczL._SY879_.jpg","https://amzn.to/3P50gQM"],
+      ["Bottoms","Lymio Cotton Cargo Drawstring Waist Pant",599,"https://m.media-amazon.com/images/I/61MHzQx8StL._SY879_.jpg","https://amzn.to/4d6zJuC"],
+      ["Bottoms","KOTTY Straight Fit Denim Jeans",377,"https://m.media-amazon.com/images/I/61CRuoHPqVL._SY879_.jpg","https://amzn.to/42RAoes"],
+      ["Accessories","Carlington Premium Black Chain Watch",999,"https://m.media-amazon.com/images/I/71RlAIwzj5L._SX679_.jpg","https://amzn.to/4tVP5Jz"],
+      ["Accessories","LONGBO Black Business Casual Analog Watch",990,"https://m.media-amazon.com/images/I/817OQdjPnqL._SX679_.jpg","https://amzn.to/4eprzjb"],
+      ["Accessories","TIMEWEAR Day Date Stainless Steel Watch",299,"https://m.media-amazon.com/images/I/81nj6IlZpVL._SY879_.jpg","https://amzn.to/3P674O3"],
+      ["Accessories","PAPIO Rectangle Dial Analogue Watch",699,"https://m.media-amazon.com/images/I/51R3ugRa2wL._SX679_.jpg","https://amzn.to/4dvv6dR"],
+      ["Accessories","Matrix Day Date Stainless Steel Strap Watch",299,"https://m.media-amazon.com/images/I/816eXKgDfIL._SY879_.jpg","https://amzn.to/3R62HTQ"],
+      ["Accessories","SWISSTYLE Black Chain Chrono Look Watch",349,"https://m.media-amazon.com/images/I/51oldet9suL.jpg","https://amzn.to/4n9tXge"],
+      ["Accessories","AMERICANVIBER Two-Tone Stainless Steel Watch",428,"https://m.media-amazon.com/images/I/51BGiIthBAL._SY695_.jpg","https://amzn.to/3P8RGR3"],
+      ["Accessories","PAPIO Minimalist Polycarbon Analog Watch",449,"https://m.media-amazon.com/images/I/61KD8++-4BL._SX679_.jpg","https://amzn.to/4d9lnJU"],
+      ["Accessories","Matrix Arabian Black Aura Dial Watch",345,"https://m.media-amazon.com/images/I/31TLgkq8vOL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4nhNkUC"],
+      ["Accessories","AMERICANVIBER Silver Stainless Steel Watch",339,"https://m.media-amazon.com/images/I/81tKYmu9cqL._SY879_.jpg","https://amzn.to/4eqrETK"],
+      ["Shoes","Campus Men Og Shoes",799,"https://m.media-amazon.com/images/I/61D+5bDmnuL._SY695_.jpg","https://amzn.to/4tZq544"],
+      ["Shoes","Bacca Bucci Lace Up Basketball Shoes",1499,"https://m.media-amazon.com/images/I/71V4GGv1edL._SY695_.jpg","https://amzn.to/3QScY6b"],
+      ["Shoes","ASIAN Carnival-13 High Top Sneakers",999,"https://m.media-amazon.com/images/I/71Xv2tidvwL._SY695_.jpg","https://amzn.to/4euGHfh"],
+      ["Shoes","ASIAN Mexico-02 Casual Sneaker Shoes",719,"https://m.media-amazon.com/images/I/71oJxuf40IL._SY695_.jpg","https://amzn.to/4na2gnw"],
+      ["Shoes","ASIAN MOSCOW-12 Casual Sneakers",698,"https://m.media-amazon.com/images/I/71OkgU7UC7L._SY695_.jpg","https://amzn.to/4tUjwzT"],
+      ["Shoes","Bata Men's Casual Lace-Up Sneakers",1094,"https://m.media-amazon.com/images/I/41RQNEZN-oL._SY695_.jpg","https://amzn.to/42hS17c"],
+      ["Shoes","Men's Casual Lace-Up Everyday Sneakers",499,"https://m.media-amazon.com/images/I/415khCbyIqL.jpg","https://amzn.to/4unTtk8"],
+      ["Shoes","Bacca Bucci Lace Up Basketball Shoe",1499,"https://m.media-amazon.com/images/I/71V4GGv1edL._SY695_.jpg","https://amzn.to/3QRcJYZ"],
+      ["Shoes","Campus Men Og-30 Sneakers",997,"https://m.media-amazon.com/images/I/61Ct8bm5RCL._SY695_.jpg","https://amzn.to/4neOgJe"],
+      ["Shoes","ASIAN Carnival-02 High Top Sneakers",899,"https://m.media-amazon.com/images/I/718yGCyz7KL._SY695_.jpg","https://amzn.to/4d5Xxid"],
+      ["Shoes","Centrino 3363 Lace-Up Monk Style Formal Shoes",749,"https://m.media-amazon.com/images/I/71W6l2EbK9S._SY695_.jpg","https://amzn.to/3R6Kh5n"],
+      ["Shoes","Centrino Elegant Slip-On Derby Formal Shoes",899,"https://m.media-amazon.com/images/I/71-kMrt678L._SX695_.jpg","https://amzn.to/3QRVOpc"],
+      ["Shoes","Centrino 7662 Formal Shoes",649,"https://m.media-amazon.com/images/I/71ARcEWEUaL._SY695_.jpg","https://amzn.to/42hhrSs"],
+      ["Shoes","Centrino Glossy Lace-Up Derby Dress Shoes",549,"https://m.media-amazon.com/images/I/61RzGnUmPqL._SY695_.jpg","https://amzn.to/3OXRLqR"],
+      ["Shoes","Centrino Non Lace-Up Derby Formal Shoes",499,"https://m.media-amazon.com/images/I/71PbyZLMA1L._SY695_.jpg","https://amzn.to/4d94MpG"],
+      ["Shoes","Centrino Slip-On Dress Shoes",699,"https://m.media-amazon.com/images/I/61T+50wuWoL._SY695_.jpg","https://amzn.to/4dbyNVO"],
+      ["Shoes","Centrino Glossy Lace-Up Oxford Dress Shoes",759,"https://m.media-amazon.com/images/I/61WK0hicVJL._SY695_.jpg","https://amzn.to/4naEMyN"],
+      ["Shoes","Centrino Patent Leather Formal Shoes",759,"https://m.media-amazon.com/images/I/61WK0hicVJL._SY695_.jpg","https://amzn.to/4cTYRWA"],
+      ["Shoes","Centrino Slip-On Derby Business Casual Shoes",499,"https://m.media-amazon.com/images/I/719sr35E59L._SY695_.jpg","https://amzn.to/4d8X92e"],
+      ["Shoes","Centrino 9566 Glossy Formal Shoes",749,"https://m.media-amazon.com/images/I/51wS5CUJ4zL._SY695_.jpg","https://amzn.to/4teoiXP"],
+      ["Shoes","Adda Rubber Anti-Slip Slippers",229,"https://m.media-amazon.com/images/I/61fwCL1ZWEL._SY695_.jpg","https://amzn.to/3P1CLZ5"],
+      ["Shoes","Boldfit Feather Light Soft Cushioned Sliders",499,"https://m.media-amazon.com/images/I/61j-b8MHFwL._SY695_.jpg","https://amzn.to/3PbQCff"],
+      ["Shoes","hummel CLASSIC MEN SLIDERS",549,"https://m.media-amazon.com/images/I/518-sXbHNNL._SY695_.jpg","https://amzn.to/4dbUZz9"],
+      ["Shoes","WALKAROO Men's Fashion Sandal",399,"https://m.media-amazon.com/images/I/81HhxmfNdoL._SY695_.jpg","https://amzn.to/4exVx4G"],
+      ["Shoes","SPARX SS 561 Daily Use Floaters",385,"https://m.media-amazon.com/images/I/21-Ko74aLYL._SY395_SX395_QL70_FMwebp_.jpg","https://amzn.to/4d9szWa"],
+      ["Shoes","Pampy Angel Comfortable Slides",299,"https://m.media-amazon.com/images/I/71NnJ8--cBL._SY695_.jpg","https://amzn.to/4tmQDev"],
+      ["Shoes","Men's Lightweight Combo Sandals",383,"https://m.media-amazon.com/images/I/710sUqNZwoL._SY695_.jpg","https://amzn.to/4u07l4y"],
+      ["Shoes","Men's Stylish Lightweight Sandals",383,"https://m.media-amazon.com/images/I/61MELFugqgL._SY695_.jpg","https://amzn.to/4d0MjeA"],
+      ["Shoes","hummel CAMP MEN Colour Block Sliders",549,"https://m.media-amazon.com/images/I/51VELDmCOPL._SY695_.jpg","https://amzn.to/4d0MpTu"],
+      ["Shoes","SVAAR x Batman Official Slides",599,"https://m.media-amazon.com/images/I/41AM0lV5wVL._SY695_.jpg","https://amzn.to/4nd7NtH"],
+      ["Grooming","Garnier Bright Complete Vitamin C Face Wash",224,"https://m.media-amazon.com/images/I/31NhlPjf1iL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wkoyY4"],
+      ["Grooming","Himalaya Purifying Neem Face Wash",211,"https://m.media-amazon.com/images/I/31gtYT7wgsL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4exbvvV"],
+      ["Grooming","DOT & KEY Vitamin C + E Bright Gel Face Wash",214,"https://m.media-amazon.com/images/I/41q6gn2E6tL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3PdYAo6"],
+      ["Grooming","Ethiglo Deep Cleansing Facial Foam",247,"https://m.media-amazon.com/images/I/31rPAu105LL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tl45Q2"],
+      ["Grooming","Minimalist 2% Salicylic Acid Face Wash",284,"https://m.media-amazon.com/images/I/41ps8OKIeeL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/48PxlqO"],
+      ["Grooming","POND'S Bright Beauty Face Wash",199,"https://m.media-amazon.com/images/I/41ItNBy0STL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4eDrgl3"],
+      ["Grooming","Ghar Soaps Magic De-Tan Face Wash",299,"https://m.media-amazon.com/images/I/41p6qiyCytL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4nbSOzX"],
+      ["Grooming","Chemist At Play 2% Salicylic Acid Face Wash",239,"https://m.media-amazon.com/images/I/41qq3E+vfsL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4nf65aU"],
+      ["Grooming","Plum Green Tea Pore Cleansing Face Wash",285,"https://m.media-amazon.com/images/I/312mBTH1OSL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wfXLvK"],
+      ["Grooming","Chemist At Play Gentle Exfoliating Face Wash",239,"https://m.media-amazon.com/images/I/415mjCxeCPL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tZxZKT"],
+      ["Grooming","Deconstruct Oil-Free Moisturizer",321,"https://m.media-amazon.com/images/I/31SjjEhVy7L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3QPUvqV"],
+      ["Grooming","NIVEA Natural Glow Cell Repair Body Lotion SPF 15",310,"https://m.media-amazon.com/images/I/31KsYkqG7bL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4th7dwb"],
+      ["Grooming","Biotique Morning Nectar Flawless Skin Moisturizer",121,"https://m.media-amazon.com/images/I/41vzO4Yu3iL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/48Noypd"],
+      ["Grooming","Minimalist SPF 50 Sunscreen 30g",236,"https://m.media-amazon.com/images/I/31Fn1g+UR4L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3OOUDGB"],
+      ["Grooming","Himalaya Sun Protect+ SPF 50 Sunscreen",230,"https://m.media-amazon.com/images/I/61NlcXH162L._SL1500_.jpg","https://amzn.to/49Ao8CS"],
+      ["Grooming","LAKME Sun Expert SPF 50 Gel Sunscreen",237,"https://m.media-amazon.com/images/I/313-QLQlP+L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tYhnTR"],
+      ["Grooming","Deconstruct Gel Sunscreen SPF 50",331,"https://m.media-amazon.com/images/I/31YGM8C4-+L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tjs2XM"],
+      ["Grooming","Minimalist SPF 50 Sunscreen 50g",369,"https://m.media-amazon.com/images/I/3158BCnRsLL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4uTkxZ9"],
+      ["Grooming","Foxtale Glow Sunscreen SPF 50",296,"https://m.media-amazon.com/images/I/41YhwG1zOkL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/49sMjmD"],
+      ["Grooming","Plum SPF 50 Sunscreen with Niacinamide",359,"https://m.media-amazon.com/images/I/21uiWBG7jBL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4nyDMEV"],
+      ["Grooming","The Derma Co Hyaluronic Sunscreen Aqua Gel",255,"https://m.media-amazon.com/images/I/31rjIqY+rLL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tklMza"],
+      ["Grooming","Dot & Key Dragon Fruit Bounce Sunscreen",386,"https://m.media-amazon.com/images/I/41cTgbh7ypL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/48KE4Ce"],
+      ["Grooming","Deconstruct Fluid Brightening Sunscreen SPF 50",379,"https://m.media-amazon.com/images/I/31LPkSNq9BL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3PrK64f"],
+      ["Grooming","Minimalist Niacinamide 5% Serum",236,"https://m.media-amazon.com/images/I/31wMAgxSr7L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3QYc9bW"],
+      ["Grooming","Minimalist 10% Niacinamide Serum",236,"https://m.media-amazon.com/images/I/41qT1ewme8L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4u0cOZ8"],
+      ["Grooming","The Derma Co 2% Salicylic Acid Face Serum",417,"https://m.media-amazon.com/images/I/41GDYCxFflL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/42ltrSL"],
+      ["Grooming","Pilgrim 10% Vitamin C Face Serum",198,"https://m.media-amazon.com/images/I/41OUdj+nMOL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/42mNYq9"],
+      ["Grooming","Garnier Vitamin C Face Serum",209,"https://m.media-amazon.com/images/I/41FMtY7I1fL._SL1000_.jpg","https://amzn.to/4u0dhKO"],
+      ["Grooming","L'Oreal Paris Revitalift Hyaluronic Acid Serum",354,"https://m.media-amazon.com/images/I/31FX5RNYC5L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4fd6OHE"],
+      ["Grooming","Plum 10% Niacinamide Serum",314,"https://m.media-amazon.com/images/I/31257ljA40L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tYYm3y"],
+      ["Grooming","Foxtale Glutathione + Vitamin C Face Serum",228,"https://m.media-amazon.com/images/I/21Vfe+rj+mL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wha4Ib"],
+      ["Grooming","Himalaya Brightening Vitamin C Serum",208,"https://m.media-amazon.com/images/I/61oqGjcGGQL._SL1200_.jpg","https://amzn.to/4tlynlA"],
+      ["Grooming","Olay 7in1 Ultra-light Face Serum",399,"https://m.media-amazon.com/images/I/41+N0UgDI-L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wbmjWV"],
+      ["Grooming","L'Oreal Paris Hyaluron Pure Shampoo",286,"https://m.media-amazon.com/images/I/41L51QsWoYL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3Rr5C9N"],
+      ["Grooming","L'Oreal Paris Total Repair 5 Shampoo",269,"https://m.media-amazon.com/images/I/31RpK3xcj4L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tmwe9l"],
+      ["Grooming","L'Oreal Paris Hyaluron Moisture Shampoo",576,"https://m.media-amazon.com/images/I/31T3+9pmIlL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3QWv8DJ"],
+      ["Grooming","TRESemme Keratin Smooth+ Shampoo",389,"https://m.media-amazon.com/images/I/31CnAZo+CQL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4uAEJyF"],
+      ["Grooming","Pilgrim Australian Tea Tree Anti-Dandruff Shampoo",270,"https://m.media-amazon.com/images/I/3189VKm97HL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tEGf21"],
+      ["Grooming","Parachute Advansed Protein Shampoo",225,"https://m.media-amazon.com/images/I/71A3Hg9-wZL._SL1500_.jpg","https://amzn.to/4u4lrC4"],
+      ["Grooming","Scalpe Pro Daily Anti-Dandruff Shampoo",315,"https://m.media-amazon.com/images/I/713115KY7gL._SL1500_.jpg","https://amzn.to/49xqv9s"],
+      ["Grooming","Just Herbs Amla Neem Hair Fall Control Shampoo",236,"https://m.media-amazon.com/images/I/31kXal+aBnL._SX342_SY445_QL70_FMwebp_.jpg","https://amzn.to/4dtazYd"],
+      ["Grooming","Biolage Smooth Proof Anti-Frizz Shampoo",436,"https://m.media-amazon.com/images/I/51VncPlnSIL._SL1500_.jpg","https://amzn.to/4tSLkEz"],
+      ["Grooming","L'Oreal Professionnel Absolut Repair Shampoo",675,"https://m.media-amazon.com/images/I/61mjVFw8m8L._SL1500_.jpg","https://amzn.to/4whpT1D"],
+      ["Accessories","Thebaegift Personalized PU Leather Wallet",266,"https://m.media-amazon.com/images/I/31ZNI4-cyfL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3R9g45O"],
+      ["Accessories","WildHorn Olive Leather Wallet Green",284,"https://m.media-amazon.com/images/I/41ZE59cNrWL._SX300_SY300_QL70_FMwebp_.jpg","https://amzn.to/4wrKKiU"],
+      ["Accessories","Rigohill Doger Olive Green RFID Wallet",451,"https://m.media-amazon.com/images/I/41m-pPWgkOL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wpV8aV"],
+      ["Accessories","WildHorn RFID Protected Brown Leather Wallet",331,"https://m.media-amazon.com/images/I/41-yOGqpOJL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wpmMon"],
+      ["Accessories","WildHorn Olive Leather Wallet Brown",284,"https://m.media-amazon.com/images/I/81-LjInwmFL._SL1500_.jpg","https://amzn.to/4wpVCO3"],
+      ["Accessories","TCG Personalized Imported Leather Wallet",269,"https://m.media-amazon.com/images/I/31ct73+wktL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4fiv3Eo"],
+      ["Accessories","VOGARD Aluminium Slim RFID Card Wallet",413,"https://m.media-amazon.com/images/I/31mlzh33O8L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4dEcf17"],
+      ["Accessories","Storite PU Leather 9 Slot Card Holder Wallet",299,"https://m.media-amazon.com/images/I/51oSi8POOFL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4ubfdjM"],
+      ["Accessories","Contacts Genuine Leather RFID Bifold Wallet",395,"https://m.media-amazon.com/images/I/41PmDqhiOQL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4dgeera"],
+      ["Accessories","Storite RFID Tri-Fold Wallet",279,"https://m.media-amazon.com/images/I/41rYqrnJV8L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4nyeNBy"],
+      ["Accessories","CREEK Retro Oval UV400 Sunglasses",383,"https://m.media-amazon.com/images/I/51rvx+pOC4L._SX679_.jpg","https://amzn.to/4dmlqSy"],
+      ["Accessories","Dervin UV Protected Square Rimless Sunglasses",349,"https://m.media-amazon.com/images/I/41yqM8NP0qL._SX679_.jpg","https://amzn.to/4eJpUoJ"],
+      ["Accessories","Dervin Hexagonal Sunglasses",304,"https://m.media-amazon.com/images/I/51gC4waUH0L._SX679_.jpg","https://amzn.to/4tydV15"],
+      ["Accessories","Dervin Retro Rectangular Rimless Sunglasses",384,"https://m.media-amazon.com/images/I/51xMMiRmUxL._SX679_.jpg","https://amzn.to/4tst83B"],
+      ["Accessories","Dervin Retro Oval Metal Frame Sunglasses",449,"https://m.media-amazon.com/images/I/51Eej1MhyKL._SX679_.jpg","https://amzn.to/4tAC4nM"],
+      ["Accessories","Dervin Round Classic Metal Sunglasses",484,"https://m.media-amazon.com/images/I/51tDbVQX4nL._SX679_.jpg","https://amzn.to/4tGJHJu"],
+      ["Accessories","Dervin Retro Rimless Diamond Cut Sunglasses",349,"https://m.media-amazon.com/images/I/51GQ+a0VIjL._SX679_.jpg","https://amzn.to/433uSp9"],
+      ["Accessories","Dervin Polarized Aviator Sunglasses",419,"https://m.media-amazon.com/images/I/31C-Ps3hsRL._SX679_.jpg","https://amzn.to/4tCJwyF"],
+      ["Accessories","Dervin Rectangular Rimless Sunglasses",349,"https://m.media-amazon.com/images/I/41dZ0dSM3hL._SX679_.jpg","https://amzn.to/49LLq8W"],
+      ["Accessories","Dervin Rimless Rectangular Sunglasses",449,"https://m.media-amazon.com/images/I/51caen5sexL._SX679_.jpg","https://amzn.to/4tumQ3m"],
+      ["Accessories","GoTrippin Waterproof RFID Waist Bag",854,"https://m.media-amazon.com/images/I/410EhTqcIDL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3R5Qvma"],
+      ["Accessories","Boldfit Crossbody Waist Chest Bag",299,"https://m.media-amazon.com/images/I/31G7SwK+kIL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/3PcLXKf"],
+      ["Accessories","TUCKER 3-Zipper Pocket Waist Bag",242,"https://m.media-amazon.com/images/I/61Cgk7-pfKL._SL1500_.jpg","https://amzn.to/3PcMM5N"],
+      ["Accessories","Travalate Water Resistant Waist Bag",288,"https://m.media-amazon.com/images/I/21hkS+fsN0L._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4wlhpqd"],
+      ["Accessories","Boldfit Multipurpose Chest Bag",757,"https://m.media-amazon.com/images/I/416EOLmi0SL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4nq9944"],
+      ["Accessories","Leather Compact Crossbody Sling Bag",439,"https://m.media-amazon.com/images/I/41ENVlXnWHL._SX300_SY300_QL70_FMwebp_.jpg","https://amzn.to/4ntr22a"],
+      ["Accessories","Storite 10 Inch Padded Mini Sling Bag",269,"https://m.media-amazon.com/images/I/91Pzq2JtUOL._SY695_.jpg","https://amzn.to/4f1YESL"],
+      ["Accessories","Wooum Water-Resistant Sling Bag",279,"https://m.media-amazon.com/images/I/91avn9At21L._SX695_.jpg","https://amzn.to/4no8XTf"],
+      ["Accessories","Boldfit Unisex Cross Body Sling Bag",299,"https://m.media-amazon.com/images/I/61ZXZpqEqML._SL1500_.jpg","https://amzn.to/3R15z4B"],
+      ["Accessories","Storite Padded Canvas Cross Body Bag",419,"https://m.media-amazon.com/images/I/51YBpQxYtwL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tCJGpL"],
+      ["Accessories","Fashion Frill Stainless Steel Bracelet",195,"https://m.media-amazon.com/images/I/61ZKHgFs86L._SY695_.jpg","https://amzn.to/3RmTIxL"],
+      ["Accessories","Okos Chain and Kada Jewellery Combo",284,"https://m.media-amazon.com/images/I/616iKbzRtFL._SX695_.jpg","https://amzn.to/4dmADmU"],
+      ["Accessories","University Trendz Multi-Layer Leather Bracelet",299,"https://m.media-amazon.com/images/I/61ge3BpXVES._SY695_.jpg","https://amzn.to/4trAtAt"],
+      ["Accessories","PU Leather Bracelet for Men",209,"https://m.media-amazon.com/images/I/61GkdhK22FL._SY695_.jpg","https://amzn.to/4tsxqYL"],
+      ["Accessories","Gothic Crescent Moon Necklace and Bracelet",299,"https://m.media-amazon.com/images/I/61YAMGDDTOL._SY695_.jpg","https://amzn.to/4u7kGb8"],
+      ["Accessories","Fashion Frill Black Silver Pendant Chain",235,"https://m.media-amazon.com/images/I/31k7m3qXqaL._SY300_SX300_QL70_FMwebp_.jpg","https://amzn.to/4tBkEaD"],
+      ["Accessories","Nakabh Cuban Stainless Steel Bracelet",196,"https://m.media-amazon.com/images/I/512hvqlxOuL._SY695_.jpg","https://amzn.to/4uIBxB1"],
+      ["Accessories","YouBella Stainless Steel Ring Combo",154,"https://m.media-amazon.com/images/I/61YlijyzYDL._SY695_.jpg","https://amzn.to/4uPLmxf"],
+      ["Accessories","YouBella Stylish Unisex Finger Ring Watch",224,"https://m.media-amazon.com/images/I/71LY1bib9GL._SY695_.jpg","https://amzn.to/4wrAreH"],
+      ["Accessories","Manthan Vintage Black and Gold Gothic Ring",189,"https://m.media-amazon.com/images/I/61NM1jh8J4L._SY695_.jpg","https://amzn.to/4uLuVBX"],
+      ["Accessories","BEAR & BEYOND Lightning Pattern Crew Socks",199,"https://m.media-amazon.com/images/I/51hA9nM57gL.jpg","https://amzn.to/4wwO5NQ"],
+      ["Accessories","DYNAMOCKS Quarter Ankle Socks",245,"https://m.media-amazon.com/images/I/81HnFgcrwVL._SX679_.jpg","https://amzn.to/3PcNsIn"],
+      ["Accessories","DYNAMOCKS Combed Cotton Ankle Socks",199,"https://m.media-amazon.com/images/I/81QOBOvFLEL._SX679_.jpg","https://amzn.to/4wrAAPh"],
+      ["Accessories","Sockscarving Premium Cotton Flame Socks Pack",999,"https://m.media-amazon.com/images/I/71otK4O+hUL._SX679_.jpg","https://amzn.to/4wpWx0X"],
+      ["Accessories","Multicolor Flame Design Cotton Socks Pack",399,"https://m.media-amazon.com/images/I/51DLpjP05hL._SX679_.jpg","https://amzn.to/3R15UUV"],
+      ["Accessories","NAVYSPORT Solid Ankle Length Socks Pack",217,"https://m.media-amazon.com/images/I/81Ev5kuqL8L._SX679_.jpg","https://amzn.to/4tx3QBo"],
+      ["Accessories","DYNAMOCKS Skulls Dragon Crew Socks Combo",426,"https://m.media-amazon.com/images/I/812OcKDhDGL._SX679_.jpg","https://amzn.to/4dgfdaQ"],
+      ["Accessories","SWAGR 12 Pairs Sports Ankle Socks",167,"https://m.media-amazon.com/images/I/81biKixsaDL._SY741_.jpg","https://amzn.to/49IPxm6"],
+      ["Accessories","SWAGR Multicolor Ankle Socks Pack of 5",88,"https://m.media-amazon.com/images/I/91Wl5xcJ+GL._SX679_.jpg","https://amzn.to/49KeFsJ"],
+      ["Accessories","NAVYSPORT Calf Length Cotton Socks Pack",228,"https://m.media-amazon.com/images/I/91+Uo2Cz+AL._SX679_.jpg","https://amzn.to/4v4DMz1"]
+    ];
+
+    const products = productRows.map(([category, name, price, image, link]) => ({
+      name,
+      price: `₹${price}`,
+      category,
+      badge: category,
+      rating: "Amazon deal",
+      image,
+      link
+    }));
+
+    const grid = document.querySelector("#productGrid");
+    const search = document.querySelector("#search");
+    const filters = document.querySelectorAll(".filter");
+    const emptyState = document.querySelector("#emptyState");
+    let activeCategory = "All";
+
+    function productCard(product) {
+      return `
+        <article class="product">
+          <a class="product-media" href="${product.link}" target="_blank" rel="nofollow sponsored noopener">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <span class="badge">${product.badge}</span>
+          </a>
+          <div class="product-body">
+            <h3 class="product-title">${product.name}</h3>
+            <div class="meta">
+              <span class="price">${product.price}</span>
+              <span class="rating">${product.rating}</span>
+            </div>
+            <a class="button" href="${product.link}" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      const term = search.value.trim().toLowerCase();
+      const visible = products.filter((product) => {
+        const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+        const matchesSearch = product.name.toLowerCase().includes(term) || product.category.toLowerCase().includes(term);
+        return matchesCategory && matchesSearch;
+      });
+
+      grid.innerHTML = visible.map(productCard).join("");
+      emptyState.style.display = visible.length ? "none" : "block";
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        filters.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderProducts();
+      });
+    });
+
+    search.addEventListener("input", renderProducts);
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
